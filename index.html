@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Social Media App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="brand">Social-App</div>
+      <div class="right-actions">
+        <button id="themeToggle" type="button" class="ghost-btn" title="Toggle theme">🌙</button>
+        <div id="userWelcome" class="welcome hidden"></div>
+        <button id="logoutBtn" type="button" class="ghost-btn hidden">Logout</button>
+      </div>
+    </header>
+
+    <!-- AUTH WRAPPER -->
+    <main class="auth-wrapper" id="authWrapper">
+      <!-- SIGNUP VIEW -->
+      <section class="card auth-card" id="signupView">
+        <h2>Create Account</h2>
+        <p class="muted">Create your account to explore the app features.</p>
+        <form id="signupForm">
+          <label for="suName">Name</label>
+          <input type="text" id="suName" placeholder="Your name" required>
+          <label for="suEmail">Email</label>
+          <input type="email" id="suEmail" placeholder="you@email.com" required>
+          <label for="suPassword">Password</label>
+          <input type="password" id="suPassword" placeholder="••••••" required>
+          <button type="submit" class="primary-btn">Sign Up</button>
+        </form>
+        <p class="switcher">
+          Already have an account?
+          <button id="goLogin" class="link-btn" type="button">Login</button>
+        </p>
+      </section>
+
+      <!-- LOGIN VIEW -->
+      <section class="card auth-card hidden" id="loginView">
+        <h2>Welcome Back</h2>
+        <p class="muted">Login your account to explore the app features.</p>
+        <form id="loginForm">
+          <label for="liEmail">Email</label>
+          <input type="email" id="liEmail" placeholder="you@email.com" required>
+          <label for="liPassword">Password</label>
+          <input type="password" id="liPassword" placeholder="••••••" required>
+          <button type="submit" class="primary-btn">Login</button>
+        </form>
+        <p class="switcher">
+          New here?
+          <button id="goSignup" class="link-btn" type="button">Create account</button>
+        </p>
+      </section>
+    </main>
+
+    <!-- FEED WRAPPER -->
+    <main class="feed-wrapper hidden" id="feedWrapper">
+      <!-- CREATE POST -->
+      <section class="card create-post">
+        <h3>Create Post</h3>
+        <textarea id="postText" rows="3" placeholder="What's on your mind?"></textarea>
+        <div class="row">
+          <input type="url" id="postImageUrl" placeholder="Image URL (optional)">
+          <button id="postBtn" type="button" class="primary-btn">Post</button>
+        </div>
+        <div class="emoji-bar">
+          <span class="muted">Quick emojis:</span>
+          <button type="button" class="emoji-btn" data-emoji="😀">😀</button>
+          <button type="button" class="emoji-btn" data-emoji="🔥">🔥</button>
+          <button type="button" class="emoji-btn" data-emoji="❤️">❤️</button>
+          <button type="button" class="emoji-btn" data-emoji="🎉">🎉</button>
+          <button type="button" class="emoji-btn" data-emoji="😎">😎</button>
+        </div>
+      </section>
+
+      <!-- SEARCH + SORT -->
+      <label for="searchInput">Search Posts:</label>
+      <input type="text" id="searchInput" placeholder="Search posts..." class="search">
+
+      <label for="sortSelect">Sort Posts By:</label>
+      <select id="sortSelect" class="sort">
+        <option value="latest">Latest First</option>
+        <option value="oldest">Oldest First</option>
+        <option value="mostReacted">Most Reacted</option>
+      </select>
+
+      <!-- POSTS FEED -->
+      <section id="postsFeed" class="posts-feed"></section>
+
+      <!-- EMPTY STATE -->
+      <div id="emptyState" class="empty hidden">No posts yet. Create your first one!</div>
+    </main>
+  </div>
+
+  <!-- EDIT MODAL -->
+  <div id="editModal" class="modal hidden">
+    <div class="modal-content card">
+      <h3>Edit Post</h3>
+      <label for="editText">Post Text</label>
+      <textarea id="editText" rows="3"></textarea>
+      <label for="editImageUrl">Image URL (optional)</label>
+      <input type="url" id="editImageUrl" placeholder="https://...">
+      <div class="modal-actions">
+        <button id="cancelEditBtn" type="button" class="ghost-btn">Cancel</button>
+        <button id="saveEditBtn" type="button" class="primary-btn">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
